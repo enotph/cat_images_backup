@@ -1,0 +1,13 @@
+.venv/
+venv/ 
+env/ 
+__pycache__/
+*.pyc
+*.pyo 
+*.pyd 
+upload_results.json
+*.log 
+.env 
+*.key  
+*.token 
+git status
