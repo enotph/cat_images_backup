@@ -43,14 +43,12 @@ class YDAPI:
                 response = requests.post(self.upload_url, headers=self.headers, params=params)
 
                 if response.status_code == 202:
-                    # Имитируем прогресс загрузки
                     for _ in range(10):
                         sleep(2)
                         pbar.update(file_size // 10)
                     pbar.update(file_size)
                     print("Файл успешно загружен")
 
-                    # Сохраняем информацию о файле
                     self.save_file_info(path, text, file_size)
                     return True
 
@@ -102,15 +100,12 @@ def main():
         print("Токен не может отсутствовать.")
         return
 
-    # Кодируем текст для URL
     encoded_text = urllib.parse.quote(text)
 
-    # Формируем URL с параметрами для Яндекс.Диска
     image_url = f'https://cataas.com/cat/says/{encoded_text}?fontColor=white&fontSize=50'
 
     print("Проверяем доступность изображения...")
     try:
-        # Простая проверка без параметров
         test_url = f'https://cataas.com/cat/says/test'
         response = requests.head(test_url, timeout=10)
         if response.status_code == 200:
